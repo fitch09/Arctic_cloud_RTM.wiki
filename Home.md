@@ -53,8 +53,30 @@ Right now, the model only contains a simple black surface.  Later on, it will be
 
 ### Satellite Detector Angles
 
+Found articles listing POLDER viewing angle range from -60 degrees to 70 degrees with 14 different viewing angles.
+
+*INSERT POLDER VIEWING ANGLE IMAGE*
+
+Mcarats software only allows ￼angles greater than zero degrees.  Current attempt at negative values for Theta_rad also resulted in errors.  Current allowed range for the software resulted in using viewing angles for the satellite detector of 5-65 degrees in 10 degree increments.  The viewing angles of 5,15,25,35,45,65 were chosen currently to aid the in replication of the Ferlay Figure 2 image above to test the model.
+
+*INSERT SPHERE IMAGE*
+
+Note: Had to make a very large cloud of 20 km on x and y axis because Satellite at a height of 700 km resulted in a duplicate domain error, caused by the satellite not seeing the cloud at certain angles from that height (which results in a constant field when plated in grads).
+
 ### Phase Functions
 
+Obtained from Mie Theory using code (used in many scientific papers to obtain phase functions) from the site libRadtran.
+
+Oxygen used a Rayleigh scattering phase function which is built into Mcarats, so only phase functions for the water and ice cloud are necessary to generate.  Use the words 'water, and 'ice' respectively when generating the phase functions, see README.md for more details on use.  Particles of 10 micrometer size were used across the model, and should be specified in the mie code when generating these phase functions.
+
 ### Temperatures
+
+Method was to obtain Temperatures for the layers based off of the surface temperature and formulas I found on the web.
+
+Temperatures in the troposphere (0 to 10 km) drop an average of 6.5 degrees C per kilometer, Formula: Surface Temp - ( altitude in kilometers x 6.5) for answer in Celsius.
+
+NASA supplies a formula that calculates the expected stratospheric (10 km to 50 km) temperature, Formula: T = -131 + (0.003 * altitude in meters) for answer in Celsius.
+
+Current program for water cloud layer uses surface temperature of the Arctic on its Warmest recorded day (for water cloud): 118 F (320.928 K) on June 20th, 2021.
 
 
