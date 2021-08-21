@@ -10,15 +10,15 @@ Arctic Temperatures are increasing at 2 to 3 times the rate of other regions, op
 ## Background
 Photons from the sun enter the atmosphere, striking the cloud and being reflected back into a satellite detector. At a known rate, some photons will be absorbed by oxygen (21% of dry air by volume in troposphere). Satellite detectors measure reflected photons from multiple directions at wavelengths around 760 nm.  At around this wavelength, clouds act as a reflector. Knowing the initial photon count, the rate at which photons are absorbed by oxygen in the atmosphere, and the angles of the sun and satellite, one can decipher the distance the photons traveled, and calculate the cloud top height.
 
-*INSERT BACKGROUND 1 IMAGE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/BackgroundPhotons.png)
 
 However, clouds are not ideal reflectors. Therefore, photons will penetrate the cloud top surface. By taking data from multiple viewing angles, and using the standard deviation of the apparent pressure from these different viewing angles, we may calculate the cloud geometric thickness.
 
-*INSERT BACKGROUND 2 IMAGE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/BackgroundReflect.png)
 
 Below is an equation which demonstrates the relationship between photon penetration distance <Z> and geometrical thickness H.
 
-*INSERT EQUATION IMAGE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/EquationZandH.png)
 
 ## Methodology
 
@@ -43,7 +43,7 @@ Currently the model is set to a Sun Zenith Angle of directly above the cloud.  L
 
 Toward New Inferences about Cloud Structures from Multidirectional Measurements in the Oxygen A Band: Middle-of-Cloud Pressure and Cloud Geometrical Thickness from POLDER-3/PARASOL by Ferlay et al.
 
-*INSERT FIGURE 2 TRUE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/FerlayFigure2.png)
 
 Above is the plot from the above paper we seek to reproduce to check our programs.
 
@@ -55,11 +55,11 @@ Right now, the model only contains a simple black surface.  Later on, it will be
 
 Found articles listing POLDER viewing angle range from -60 degrees to 70 degrees with 14 different viewing angles.
 
-*INSERT POLDER VIEWING ANGLE IMAGE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/PolderAngles.png)
 
 Mcarats software only allows ￼angles greater than zero degrees.  Current attempt at negative values for Theta_rad also resulted in errors.  Current allowed range for the software resulted in using viewing angles for the satellite detector of 5-65 degrees in 10 degree increments.  The viewing angles of 5,15,25,35,45,65 were chosen currently to aid the in replication of the Ferlay Figure 2 image above to test the model.
 
-*INSERT SPHERE IMAGE*
+![](https://github.com/fitch09/Arctic_cloud_RTM/blob/main/ImagesForWiki/McaratsViewingCoords.png)
 
 Note: Had to make a very large cloud of 20 km on x and y axis because Satellite at a height of 700 km resulted in a duplicate domain error, caused by the satellite not seeing the cloud at certain angles from that height (which results in a constant field when plated in grads).
 
